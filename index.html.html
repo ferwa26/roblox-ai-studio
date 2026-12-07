@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>Roblox AI Studio — Gerador de histórias</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d31;--panel2:#1b2740;--line:#2b3855;--text:#f4f7ff;--muted:#aab6ce;--accent:#8b7cff;--accent2:#38c9bd;--warn:#f4c66a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#25214b 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:980px;margin:auto;padding:22px 16px 48px}.hero{padding:24px 20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#202344,#17253a 70%);box-shadow:0 16px 45px #0005}
+.kicker{color:#bcb5ff;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(28px,7vw,42px);line-height:1.05;margin:8px 0}.hero p{color:var(--muted);margin:10px 0 0;max-width:650px}
+.tag{display:inline-block;margin-top:14px;padding:5px 10px;border:1px solid #6359a8;border-radius:999px;color:#d8d3ff;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;min-width:0}.wide{grid-column:1/-1}
+h2{font-size:18px;margin:0 0 12px}label{display:block;font-size:13px;color:#dce4f7;font-weight:650;margin:12px 0 6px}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#0e1628;color:var(--text);border-radius:11px;padding:12px;font:inherit;outline:none}
+textarea{min-height:110px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+button{border:0;border-radius:12px;padding:12px 15px;font:700 14px inherit;cursor:pointer}
+.primary{background:linear-gradient(100deg,var(--accent),#6e9bff);color:white;width:100%;padding:15px;font-size:16px;margin-top:16px}
+.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.output{white-space:pre-wrap;background:#0d1526;border:1px solid var(--line);padding:14px;border-radius:12px;color:#e5ebfa;font-size:13px;overflow-wrap:anywhere;min-height:90px}
+.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:10px}.tab{white-space:nowrap;background:var(--panel2);color:var(--muted);border:1px solid var(--line);padding:9px 12px}.tab.active{background:#393365;border-color:#7569d8;color:white}
+.notice{background:#29243b;border:1px solid #51476d;border-radius:12px;padding:12px;color:#d9d2f5;font-size:12px;margin-top:14px}
+.scene{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#10192c}.scene h3{font-size:14px;margin:0 0 5px}.scene p{font-size:12px;color:var(--muted);margin:5px 0}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.row{grid-template-columns:1fr}.hero{padding:21px 17px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+ <div class="kicker">Seu estúdio de produção</div>
+ <h1>Roblox AI Studio</h1>
+ <p>Transforme uma ideia em roteiro, personagens, storyboard e prompts organizados para produzir uma história em vídeo com estética Roblox.</p>
+ <span class="tag">Protótipo V1 · gratuito · funciona no navegador</span>
+</header>
+
+<section class="grid">
+ <div class="panel wide">
+  <h2>01 · Ideia da história</h2>
+  <label for="story">O que acontece na história?</label>
+  <textarea id="story" placeholder="Ex.: Um garoto encontra uma carteira cheia de dinheiro em uma escola Roblox...">Um garoto encontra uma carteira cheia de dinheiro em uma escola Roblox.</textarea>
+  <div class="row">
+   <div><label for="duration">Duração aproximada</label><select id="duration"><option>30 segundos</option><option selected>60 segundos</option><option>90 segundos</option><option>2 minutos</option></select></div>
+   <div><label for="genre">Tipo de história</label><select id="genre"><option>Drama e emoção</option><option>Comédia</option><option>Suspense leve</option><option>Amizade</option><option>Reviravolta</option><option>Aventura</option></select></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>02 · Direção visual</h2>
+  <label for="style">Estética</label><select id="style"><option>Roblox 3D cinematográfico</option><option>Roblox clássico e colorido</option><option>Roblox realista</option><option>Roblox cartoon</option></select>
+  <label for="format">Formato</label><select id="format"><option>Vertical 9:16 (TikTok / Shorts)</option><option>Horizontal 16:9</option><option>Quadrado 1:1</option></select>
+  <label for="quality">Prioridade</label><select id="quality"><option>Máxima qualidade visual</option><option>Equilíbrio entre qualidade e rapidez</option></select>
+ </div>
+ <div class="panel">
+  <h2>03 · Personagens</h2>
+  <label for="characters">Quem aparece? Descreva os personagens</label>
+  <textarea id="characters" placeholder="Ex.: Lucas: garoto com cabelo castanho, moletom azul e calça preta.&#10;Davi: garoto de cabelo loiro, jaqueta vermelha...">Protagonista: garoto adolescente, cabelo castanho, moletom azul, calça preta e tênis branco.
+Segundo personagem: garoto de cabelo loiro, jaqueta vermelha e calça jeans.</textarea>
+  <p class="hint">Descreva roupas, cabelo, cores e acessórios. Isso ajuda a manter a identidade visual entre as cenas.</p>
+ </div>
+ <div class="panel wide">
+  <button class="primary" id="generate">✦ Gerar pacote de produção</button>
+  <p class="hint">O gerador organiza suas informações em prompts e instruções. Ele não cria nem renderiza o vídeo diretamente.</p>
+ </div>
+</section>
+
+<section class="panel" id="results" style="margin-top:16px;display:none">
+ <h2>04 · Seu pacote de produção</h2>
+ <div class="tabs" id="tabs">
+  <button class="tab active" data-tab="overview">Visão geral</button>
+  <button class="tab" data-tab="characters">Personagens</button>
+  <button class="tab" data-tab="scenes">Cenas</button>
+  <button class="tab" data-tab="prompts">Prompts de vídeo</button>
+  <button class="tab" data-tab="image">Prompts de imagem</button>
+ </div>
+ <div id="content" class="output"></div>
+ <div class="actions">
+  <button class="secondary" id="copy">Copiar seção</button>
+  <button class="secondary" id="download">Baixar pacote .txt</button>
+ </div>
+</section>
+<div class="notice"><strong>Importante:</strong> esta primeira versão não chama serviços externos nem consome créditos. Ela cria uma estrutura inicial de produção. Para gerar vídeos de verdade, será necessário escolher um gerador compatível e conferir seus limites, custos e requisitos de idade.</div>
+<footer>Roblox AI Studio · Protótipo local V1</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let pack={},active="overview";
+function val(id){return $(id).value.trim()}
+function splitCharacters(raw){
+ return raw.split(/\n+/).map(x=>x.trim()).filter(Boolean).map((x,i)=>({name:(x.split(":")[0]||`Personagem ${i+1}`).trim(),desc:x}));
+}
+function build(){
+ const story=val("story"), duration=val("duration"), style=val("style"), format=val("format"), genre=val("genre"), quality=val("quality");
+ const chars=splitCharacters(val("characters")||"Personagem principal: avatar Roblox a definir.");
+ const seconds=parseInt(duration)||60, count=Math.max(4,Math.round(seconds/7)), per=seconds/count;
+ const beats=["Apresentação do protagonista e do ambiente","O acontecimento que inicia a história","Reação do protagonista e descoberta de um problema","Entrada de outro personagem ou novo elemento","Conflito, conversa ou decisão importante","Consequência da decisão e avanço da história","Revelação ou mudança inesperada","Conclusão emocional e encerramento"];
+ const scenes=Array.from({length:count},(_,i)=>({
+  n:i+1, time:`${Math.round(i*per)}s–${Math.round((i+1)*per)}s`,
+  beat:beats[Math.min(i,beats.length-1)],
+  action:i===0?`Apresente a situação inicial da história: ${story}`:beats[Math.min(i,beats.length-1)]+`. Desenvolva a história: ${story}`,
+  camera:["plano geral de estabelecimento","plano médio acompanhando o protagonista","close-up da reação","plano sobre o ombro durante a interação"][i%4]
+ }));
+ const continuity=`Mantenha rigorosamente os mesmos modelos de avatar, proporções Roblox, rostos, cabelo, roupas, cores e acessórios em todas as cenas. Não redesenhe nem substitua personagens. Preserve a direção de arte ${style}.`;
+ const visual=`Estética ${style}; formato ${format}; qualidade desejada: ${quality}. Cenário 3D coerente, iluminação cinematográfica, composição clara, movimentos legíveis e animação fluida.`;
+ pack={story,duration,style,format,genre,quality,chars,scenes,continuity,visual};
+ render();
+}
+function textFor(tab){
+ if(tab==="overview") return `PROJETO ROBLOX AI STUDIO\n\nHISTÓRIA\n${pack.story}\n\nDuração: ${pack.duration}\nGênero: ${pack.genre}\nEstilo: ${pack.style}\nFormato: ${pack.format}\nPrioridade: ${pack.quality}\n\nPLANO\n${pack.scenes.length} cenas aproximadas. Gere cada cena separadamente e revise a continuidade antes de montar o vídeo.\n\nORDEM DE PRODUÇÃO\n1. Criar e aprovar referências dos personagens.\n2. Criar referências dos cenários.\n3. Gerar cada cena com a referência correta.\n4. Conferir consistência e refazer cenas divergentes.\n5. Montar narração, diálogos, efeitos e legendas.`;
+ if(tab==="characters") return `BÍBLIA DE PERSONAGENS\n\n${pack.chars.map((c,i)=>`${i+1}. ${c.name}\nDescrição de referência: ${c.desc}\nRegra: manter exatamente a mesma aparência em todas as cenas. Criar vistas frontal, lateral e três-quartos para referência, se a ferramenta permitir.`).join("\n\n")}\n\nCONTINUIDADE VISUAL\n${pack.continuity}`;
+ if(tab==="scenes") return `STORYBOARD — ${pack.duration}\n\n${pack.scenes.map(s=>`CENA ${s.n} (${s.time})\nObjetivo: ${s.beat}\nAção: ${s.action}\nCâmera: ${s.camera}\nContinuidade: ${pack.continuity}`).join("\n\n")}`;
+ if(tab==="prompts") return pack.scenes.map(s=>`PROMPT DE VÍDEO — CENA ${s.n}\n${pack.visual}\n\nAção da cena: ${s.action}\nEnquadramento: ${s.camera}.\nPersonagens: usar exatamente as referências aprovadas na bíblia de personagens.\nContinuidade: ${pack.continuity}\n\nEvitar: mudança de roupa, cabelo, rosto, proporções, cenário sem motivo, membros deformados, movimentos bruscos, texto aleatório na imagem e personagens extras.`).join("\n\n==============================\n\n");
+ return pack.chars.map(c=>`PROMPT DE IMAGEM — ${c.name}\nCrie uma imagem de referência de personagem 3D com estética ${pack.style}. Avatar Roblox de corpo inteiro, em pose neutra, centralizado, fundo simples e iluminação uniforme. Aparência: ${c.desc}. Mostrar claramente cabelo, rosto, roupas, calçados e acessórios. Não adicionar texto, logotipos ou personagens extras.`).join("\n\n==============================\n\n")+`\n\nPROMPT DE CENÁRIO\nCrie um cenário 3D com estética ${pack.style}, apropriado para a história: ${pack.story}. Sem personagens, composição vertical quando aplicável, iluminação cinematográfica e espaço visual para os avatares.`;
+}
+function render(){
+ $("results").style.display="block";
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===active));
+ $("content").textContent=textFor(active);
+ $("results").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("generate").addEventListener("click",()=>{if(!val("story")){alert("Escreva uma ideia para a história.");return}build()});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;active=b.dataset.tab;render()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(textFor(active));$("copy").textContent="Copiado!";setTimeout(()=>$("copy").textContent="Copiar seção",1500)}catch(e){alert("Não foi possível copiar automaticamente. Selecione e copie o texto.")}});
+$("download").addEventListener("click",()=>{if(!pack.story){alert("Gere o pacote primeiro.");return}const all=["overview","characters","scenes","prompts","image"].map(t=>"\n\n######## "+t.toUpperCase()+" ########\n\n"+textFor(t)).join("");const blob=new Blob([all],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="roblox-ai-studio-pacote.txt";a.click();URL.revokeObjectURL(a.href)});
+</script>
+</body>
+</html>
